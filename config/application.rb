@@ -12,6 +12,7 @@ require "action_mailbox/engine"
 require "action_text/engine"
 require "action_view/railtie"
 require "action_cable/engine"
+require "sidekiq/web"
 # require "rails/test_unit/railtie"
 
 # Require the gems listed in Gemfile, including any gems
@@ -38,5 +39,9 @@ module HeroVillainGoat
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    Rails.application.routes.draw do
+      mount Sidekiq::Web => "/sidekiq"
+    end
   end
 end
